@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Key.study & Study.ua — 5 Стратегічних ідей 2026–2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── SIDEBAR NAV ───────────────────────────────────────── */
+    .sidenav {
+      position: fixed;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sidenav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 2px solid transparent;
+      display: block;
+    }
+    .sidenav-dot:hover,
+    .sidenav-dot.active {
+      background: var(--dot-color, #fff);
+      border-color: rgba(255,255,255,0.6);
+      transform: scale(1.35);
+    }
+
+    /* ─── TOP BAR ───────────────────────────────────────────── */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 998;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 0 40px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-logo {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .topbar-logo span { color: #00C9A7; }
+    .topbar-links {
+      display: flex;
+      gap: 6px;
+    }
+    .topbar-link {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.6);
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .topbar-link:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+    .topbar-link.n1 { border-color: rgba(0,201,167,0.4); color: #00C9A7; }
+    .topbar-link.n2 { border-color: rgba(168,85,247,0.4); color: #c084fc; }
+    .topbar-link.n3 { border-color: rgba(239,68,68,0.4); color: #f87171; }
+    .topbar-link.n4 { border-color: rgba(249,115,22,0.4); color: #fb923c; }
+    .topbar-link.n5 { border-color: rgba(34,197,94,0.4); color: #4ade80; }
+
+    /* ─── PAGE SECTIONS ─────────────────────────────────────── */
+    .brochure { min-height: 100vh; position: relative; overflow: hidden; }
+
+    /* ─── HERO BAND ─────────────────────────────────────────── */
+    .hero-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 60px 60px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--overlay-color) 0%, transparent 60%);
+    }
+
+    /* ─── IDEA META ─────────────────────────────────────────── */
+    .idea-number {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.55;
+      margin-bottom: 20px;
+    }
+    .priority-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .idea-title {
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    .idea-subtitle {
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0.6;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+    .idea-slogan {
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 24px 28px;
+      border-radius: 14px;
+      border-left: 5px solid rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      margin-bottom: 36px;
+      font-style: italic;
+    }
+    .idea-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .idea-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    /* ─── DETAIL SECTION ────────────────────────────────────── */
+    .detail-section {
+      padding: 80px 60px;
+      position: relative;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    .detail-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px 22px;
+      transition: background 0.2s;
+    }
+    .detail-card:hover { background: rgba(255,255,255,0.09); }
+    .detail-card-icon {
+      font-size: 22px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .detail-card-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 8px;
+    }
+    .detail-card-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.82);
+    }
+
+    /* ─── SCORES ROW ────────────────────────────────────────── */
+    .scores-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .score-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+    .score-val {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .score-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      line-height: 1.3;
+    }
+    .score-bar {
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.12);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--accent-color, #fff);
+      transition: width 0.8s ease;
+    }
+
+    /* ─── BOTTOM STRIP ──────────────────────────────────────── */
+    .bottom-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 60px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      gap: 20px;
+      background: rgba(0,0,0,0.18);
+    }
+    .btn-landing {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: filter .2s, transform .15s, box-shadow .2s;
+      background: var(--accent-color);
+      color: inherit;
+      box-shadow: 0 0 0 0 var(--accent-color);
+      animation: landing-pulse 3s ease-in-out infinite;
+    }
+    .btn-landing:hover {
+      filter: brightness(1.15);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.4);
+      animation: none;
+    }
+    @keyframes landing-pulse {
+      0%,100% { box-shadow: 0 0 0 0 transparent; }
+      50%      { box-shadow: 0 0 18px 4px var(--accent-color); opacity: .9; }
+    }
+    #idea1 .btn-landing { color: #0B1E3D; }
+    #idea2 .btn-landing { color: #1E0A3C; }
+    #idea3 .btn-landing { color: #fff; }
+    #idea4 .btn-landing { color: #fff; }
+    #idea5 .btn-landing { color: #031A0A; }
+    /* ─── HERO CTA (перша кнопка, у герої) ─── */
+    .hero-cta { margin-top: 32px; }
+    .btn-landing-hero {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 18px 44px; border-radius: 36px;
+      font-size: 17px; font-weight: 900; letter-spacing: 0.01em;
+      text-decoration: none;
+      background: var(--accent-color);
+      transition: filter .2s, transform .18s, box-shadow .2s;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.35);
+      animation: landing-pulse 2.8s ease-in-out infinite;
+    }
+    .btn-landing-hero:hover { filter: brightness(1.14); transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,0,0,0.5); animation: none; }
+    #idea1 .btn-landing-hero { color: #0B1E3D; }
+    #idea2 .btn-landing-hero { color: #1E0A3C; }
+    #idea3 .btn-landing-hero { color: #fff; }
+    #idea4 .btn-landing-hero { color: #fff; }
+    #idea5 .btn-landing-hero { color: #031A0A; }
+    .analog-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+    }
+    .analog-block strong { color: rgba(255,255,255,0.85); }
+    .total-score {
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+    }
+    .total-score span {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent-color);
+      margin-right: 4px;
+    }
+    .cta-strip {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      background: var(--accent-color);
+      color: #fff;
+      mix-blend-mode: normal;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 2px solid rgba(255,255,255,0.25);
+      color: rgba(255,255,255,0.75);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+
+    /* ─── SECOND PHOTO ──────────────────────────────────────── */
+    .inline-photo {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      margin-bottom: 40px;
+      object-position: center 30%;
+    }
+
+    /* ─── COLOR THEMES ──────────────────────────────────────── */
+    /* Idea 1 — Navy + Teal */
+    #idea1 {
+      --overlay-color: #0B1E3D;
+      --accent-color: #00C9A7;
+      background: linear-gradient(160deg, #0B1E3D 0%, #0F2E5A 60%, #0d3a50 100%);
+    }
+    #idea1 .hero-left { background: linear-gradient(to right, #0B1E3D, #0F2E5A); }
+    #idea1 .idea-slogan { border-left-color: #00C9A7; }
+    #idea1 .score-val { color: #00C9A7; }
+    #idea1 .btn-primary { background: #00C9A7; color: #0B1E3D; }
+
+    /* Idea 2 — Deep Violet + Gold */
+    #idea2 {
+      --overlay-color: #1E0A3C;
+      --accent-color: #F5A623;
+      background: linear-gradient(160deg, #1E0A3C 0%, #2D1157 60%, #3a1070 100%);
+    }
+    #idea2 .hero-left { background: linear-gradient(to right, #1E0A3C, #2D1157); }
+    #idea2 .idea-slogan { border-left-color: #F5A623; }
+    #idea2 .score-val { color: #F5A623; }
+    #idea2 .btn-primary { background: #F5A623; color: #1E0A3C; }
+
+    /* Idea 3 — Canadian Red + Dark */
+    #idea3 {
+      --overlay-color: #1A0A0A;
+      --accent-color: #E53935;
+      background: linear-gradient(160deg, #1C0909 0%, #2C1010 60%, #1a0f1f 100%);
+    }
+    #idea3 .hero-left { background: linear-gradient(to right, #1C0909, #2C1010); }
+    #idea3 .idea-slogan { border-left-color: #E53935; }
+    #idea3 .score-val { color: #E53935; }
+    #idea3 .btn-primary { background: #E53935; color: #fff; }
+
+    /* Idea 4 — Deep Orange + Midnight */
+    #idea4 {
+      --overlay-color: #160A00;
+      --accent-color: #FF7043;
+      background: linear-gradient(160deg, #1A0D00 0%, #2A1500 60%, #1f120a 100%);
+    }
+    #idea4 .hero-left { background: linear-gradient(to right, #1A0D00, #2A1500); }
+    #idea4 .idea-slogan { border-left-color: #FF7043; }
+    #idea4 .score-val { color: #FF7043; }
+    #idea4 .btn-primary { background: #FF7043; color: #fff; }
+
+    /* Idea 5 — Forest Green + Charcoal */
+    #idea5 {
+      --overlay-color: #021408;
+      --accent-color: #2ECC71;
+      background: linear-gradient(160deg, #031A0A 0%, #062E12 60%, #061a0e 100%);
+    }
+    #idea5 .hero-left { background: linear-gradient(to right, #031A0A, #062E12); }
+    #idea5 .idea-slogan { border-left-color: #2ECC71; }
+    #idea5 .score-val { color: #2ECC71; }
+    #idea5 .btn-primary { background: #2ECC71; color: #031A0A; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-band { grid-template-columns: 1fr; }
+      .hero-right { height: 260px; }
+      .hero-right::after { background: linear-gradient(to bottom, transparent 50%, var(--overlay-color)); }
+      .hero-left { padding: 90px 28px 40px; }
+      .detail-section { padding: 48px 28px; }
+      .detail-grid { grid-template-columns: 1fr 1fr; }
+      .scores-row { grid-template-columns: repeat(3, 1fr); }
+      .bottom-strip { flex-direction: column; padding: 20px 28px; }
+      .topbar-links { display: none; }
+      .sidenav { right: 12px; }
+    }
+    @media (max-width: 560px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .scores-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">Key.study · <span>Study.ua</span> · Стратегія 2026–2027</div>
+  <div class="topbar-links">
+    <a class="topbar-link n1" href="#idea1">① Future Skills</a>
+    <a class="topbar-link n2" href="#idea2">② Ліцей Study.ua</a>
+    <a class="topbar-link n3" href="#idea3">③ TIS AI</a>
+    <a class="topbar-link n4" href="#idea4">④ University Sub</a>
+    <a class="topbar-link n5" href="#idea5">⑤ Study AI</a>
+    <a class="topbar-link" href="https://studyalex1.github.io/FutureSchool/" target="_blank" style="border-color:rgba(245,166,35,0.4);color:#F5A623">↗ Ліцей</a>
+    <a class="topbar-link" href="https://studyalex1.github.io/AItransformation/" target="_blank" style="border-color:rgba(46,204,113,0.4);color:#4ade80">↗ Study AI</a>
+  </div>
+</div>
+
+<!-- SIDEBAR DOTS -->
+<nav class="sidenav">
+  <a class="sidenav-dot active" style="--dot-color:#00C9A7" href="#idea1" title="Future Skills Academy"></a>
+  <a class="sidenav-dot" style="--dot-color:#F5A623" href="#idea2" title="Innovative Future School"></a>
+  <a class="sidenav-dot" style="--dot-color:#E53935" href="#idea3" title="TIS AI School"></a>
+  <a class="sidenav-dot" style="--dot-color:#FF7043" href="#idea4" title="University Subscription"></a>
+  <a class="sidenav-dot" style="--dot-color:#2ECC71" href="#idea5" title="Study AI Transformation"></a>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     ІДЕЯ 1 — FUTURE SKILLS ACADEMY
+════════════════════════════════════════════════════════════ -->
+<section class="brochure" id="idea1">
+  <div class="hero-band">
+    <div class="hero-left">
+      <div class="idea-number">Ідея 01 · B2C · Україна + Онлайн</div>
+      <div class="priority-badge">🟢 Запуск: вересень 2026</div>
+      <h1 class="idea-title">Future Skills<br>Academy</h1>
+      <div class="idea-subtitle">Study Academy · AI + Ментор · Платформа Talented</div>
+      <div class="idea-slogan">
+        «Твоя дитина вже живе в AI-світі.<br>Ми навчаємо в ньому перемагати.»
+      </div>
+      <div class="idea-tags">
+        <span class="idea-tag">🤖 AI-навички</span>
+        <span class="idea-tag">🇬🇧 Англійська</span>
+        <span class="idea-tag">📁 Портфоліо</span>
+        <span class="idea-tag">⚡ 4 заняття/тиждень</span>
+        <span class="idea-tag">🏫 Офлайн + Онлайн</span>
+      </div>
+      <div class="hero-cta">
+        <a href="https://studyalex1.github.io/FutureSkillsAcademy2026/" class="btn-landing-hero" target="_blank">↗ Відкрити лендинг</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2025/06/sayt-8773173084.png.webp" alt="Future Skills Academy">
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <div class="detail-grid">
+      <div class="detail-card">
+        <span class="detail-card-icon">💡</span>
+        <div class="detail-card-title">Суть продукту</div>
+        <div class="detail-card-text">Новий продукт для Study Academy: 3 уроки з вчителем + 1 урок на платформі Talented (AI-навички + англійська). Конкурент МШ для тих, хто хоче підготувати дитину до AI-майбутнього без переїзду за кордон.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚙️</span>
+        <div class="detail-card-title">Реалізація</div>
+        <div class="detail-card-text">На базі наявних оффлайн/онлайн академій + платформенний урок на Talented. Методичний відділ і Talented можуть доробити до вересня. Не потребує нових інвестицій у інфраструктуру.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚠️</span>
+        <div class="detail-card-title">Ключовий ризик</div>
+        <div class="detail-card-text">Чи розуміють батьки в Україні вже сьогодні вплив AI на майбутню кар'єру дітей? Варто протестувати посил через невелике опитування або фокус-групу до запуску.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">📈</span>
+        <div class="detail-card-title">Прогноз</div>
+        <div class="detail-card-text">Зростання доходів академій на +20–30%. Новий рекламний посил для днів відкритих дверей. При успіху — модель для тиражування у Польщі та на Кіпрі.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🌍</span>
+        <div class="detail-card-title">Міжнародний потенціал</div>
+        <div class="detail-card-text">Можна спробувати вивести онлайн-версію на міжнародний ринок, але є ризики щодо набору груп. В першу чергу — підтвердити модель в Україні.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🔗</span>
+        <div class="detail-card-title">Аналог</div>
+        <div class="detail-card-text">Squirrel AI (Китай/США) — невеликі офлайн-центри + AI-платформа після уроків. Та ж модель «людина + машина», але доступна і локальна.</div>
+      </div>
+    </div>
+
+    <img class="inline-photo" src="https://study.ua/wp-content/webp-express/webp-images/uploads/2026/03/say-t-8403652047.png.webp" alt="Study Academy">
+
+    <div class="scores-row">
+      <div class="score-item">
+        <div class="score-val">4/5</div>
+        <div class="score-label">Швидкість запуску</div>
+        <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Потенціал доходів</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">4/5</div>
+        <div class="score-label">Рівень ризику</div>
+        <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">2/5</div>
+        <div class="score-label">Міжнар. потенціал</div>
+        <div class="score-bar"><div class="score-fill" style="width:40%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Наявні ресурси</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Синергія з бізнесом</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <div class="analog-block">🔗 Аналог: <strong>Squirrel AI</strong> · squirrelai.com</div>
+      <div class="total-score"><span>23</span>/30 балів</div>
+      <div class="cta-strip">
+        <a href="https://studyalex1.github.io/FutureSkillsAcademy2026/" class="btn-landing" target="_blank">↗ Відкрити лендинг</a>
+        <a href="#idea2" class="btn-outline">Ідея 2 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     ІДЕЯ 2 — INNOVATIVE FUTURE SCHOOL
+════════════════════════════════════════════════════════════ -->
+<section class="brochure" id="idea2">
+  <div class="hero-band">
+    <div class="hero-left">
+      <div class="idea-number">Ідея 02 · B2C · Лише Україна · Репозиціонування</div>
+      <div class="priority-badge">🟡 Тактичний хід — без окремого бюджету</div>
+      <h1 class="idea-title">Ліцей<br>Study.ua</h1>
+      <div class="idea-subtitle">Innovative Future School · Ukrainian &amp; International Program · Guidance Counselor</div>
+      <div class="idea-slogan">
+        «Вчимо лише те, що реально потрібно у майбутньому.»
+      </div>
+      <div class="idea-tags">
+        <span class="idea-tag">🏫 Ліцей 10–11 клас</span>
+        <span class="idea-tag">🇺🇦 Ukrainian Program</span>
+        <span class="idea-tag">🌍 International Program</span>
+        <span class="idea-tag">🧭 Guidance Counselor</span>
+        <span class="idea-tag">🎓 2 дипломи</span>
+      </div>
+      <div class="hero-cta">
+        <a href="https://studyalex1.github.io/FutureSchool/" class="btn-landing-hero" target="_blank">↗ Відкрити лендинг Ліцею</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2025/11/sayt-9301468316.png.webp" alt="Innovative Future School">
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <div class="detail-grid">
+      <div class="detail-card">
+        <span class="detail-card-icon">💡</span>
+        <div class="detail-card-title">Суть продукту</div>
+        <div class="detail-card-text">Ліцей Study.ua для 10–11 класу. Дві програми: Ukrainian Academic (НМТ + вступ в Україні) та International Academic (24–28 год. англійської, канадський диплом). 6–7 предметів замість 32. Guidance Counselor для кожного учня.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚙️</span>
+        <div class="detail-card-title">Реалізація</div>
+        <div class="detail-card-text">Готовий лендинг з двома програмами, порівняльною таблицею, секцією Guidance Counselor і блоком локацій (Київ: 3 адреси, Одеса). Потрібні лише рекламні кампанії і трафік.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚠️</span>
+        <div class="detail-card-title">Ключовий ризик</div>
+        <div class="detail-card-text">Мінімальний. Більше PR-репозиціонування, ніж новий продукт. Питання — чи готовий ринок до цієї концепції. Батьки ще не звикли до ідеї «скороченої школи».</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">📈</span>
+        <div class="detail-card-title">Прогноз</div>
+        <div class="detail-card-text">Може пожвавити продажі ліцею. Новий наратив приваблює батьків, яких не влаштовує традиційна школа. Фінансовий ефект важко прогнозувати точно.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🌍</span>
+        <div class="detail-card-title">Міжнародний потенціал</div>
+        <div class="detail-card-text">Відсутній. Продукт суто для українського ринку. Ліцей — офлайн, локальний і прив'язаний до вимог українського МОН.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🔗</span>
+        <div class="detail-card-title">Аналог</div>
+        <div class="detail-card-text">Alpha School (США) — AI + ментор замість традиційного вчителя. 2 години академічних занять, решта — проекти і навички майбутнього.</div>
+      </div>
+    </div>
+
+    <img class="inline-photo" src="https://study.ua/wp-content/uploads/2025/12/9348900912.webp" alt="Study Academy клас">
+
+    <div class="scores-row">
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Швидкість запуску</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">2/5</div>
+        <div class="score-label">Потенціал доходів</div>
+        <div class="score-bar"><div class="score-fill" style="width:40%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Рівень ризику</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">1/5</div>
+        <div class="score-label">Міжнар. потенціал</div>
+        <div class="score-bar"><div class="score-fill" style="width:20%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Наявні ресурси</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">4/5</div>
+        <div class="score-label">Синергія з бізнесом</div>
+        <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <div class="analog-block">🔗 Аналог: <strong>Alpha School</strong> · alpha.school</div>
+      <div class="total-score"><span>22</span>/30 балів</div>
+      <div class="cta-strip">
+        <a href="https://studyalex1.github.io/FutureSchool/" class="btn-landing" target="_blank">↗ Відкрити лендинг Ліцею</a>
+        <a href="#idea1" class="btn-outline">← Ідея 1</a>
+        <a href="#idea3" class="btn-outline">Ідея 3 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     ІДЕЯ 3 — TIS AI SCHOOL
+════════════════════════════════════════════════════════════ -->
+<section class="brochure" id="idea3">
+  <div class="hero-band">
+    <div class="hero-left">
+      <div class="idea-number">Ідея 03 · B2C + B2B · Міжнародний ринок · Стратег. ставка</div>
+      <div class="priority-badge">🔵 Стратегічна ставка — запуск паралельно 2026</div>
+      <h1 class="idea-title">TIS AI<br>School</h1>
+      <div class="idea-subtitle">Канадська школа · AI-вчитель · Асинхронний диплом · Будь-яка країна</div>
+      <div class="idea-slogan">
+        «Канадський диплом. AI-вчитель.<br>З будь-якої точки планети — у власному темпі.»
+      </div>
+      <div class="idea-tags">
+        <span class="idea-tag">🍁 Канадський диплом</span>
+        <span class="idea-tag">🤖 AI-аватар вчителя</span>
+        <span class="idea-tag">🌐 100% онлайн</span>
+        <span class="idea-tag">⏱️ Асинхронно</span>
+        <span class="idea-tag">🇹🇷 B2B-база в Туреччині</span>
+      </div>
+      <div class="hero-cta">
+        <a href="https://studyalex1.github.io/TISAI/" class="btn-landing-hero" target="_blank">↗ Відкрити лендинг TIS AI</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://study.ua/wp-content/webp-express/webp-images/uploads/2025/12/say-t-9395621941-1.png.webp" alt="TIS AI School">
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <div class="detail-grid">
+      <div class="detail-card">
+        <span class="detail-card-icon">💡</span>
+        <div class="detail-card-title">Суть продукту</div>
+        <div class="detail-card-text">Перевести канадську онлайн-школу TIS у повністю асинхронний AI-формат: відео-аватари вчителів + AI-перевірка домашніх завдань. Канадський диплом онлайн, у власному темпі, доступний з будь-якої країни.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚙️</span>
+        <div class="detail-card-title">Реалізація</div>
+        <div class="detail-card-text">Задіяти методвідділ для конвертації уроків TIS. Перевірити відповідність вимогам канадського МОН — це перший крок. Команда TIS + B2B-база в Туреччині вже є.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚠️</span>
+        <div class="detail-card-title">Ключовий ризик</div>
+        <div class="detail-card-text">Необхідно уточнити вимоги канадського МОН — від цього залежить вся концепція. Без «зеленого» — не варто інвестувати у виробництво контенту.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">📈</span>
+        <div class="detail-card-title">Прогноз</div>
+        <div class="detail-card-text">Масштабований продукт без пропорційного зростання витрат. Сильний посил: «Канадський диплом + AI-вчитель за доступною ціною.» Конкурентне вікно закривається у 2026.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🌍</span>
+        <div class="detail-card-title">Міжнародний потенціал</div>
+        <div class="detail-card-text">Повністю міжнародний продукт — будь-яка країна, будь-який часовий пояс. Синергія з Ідеєю 1: успіх в Україні = аргумент для інвесторів глобального продукту.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🔗</span>
+        <div class="detail-card-title">Аналог</div>
+        <div class="detail-card-text">joinprisma.com — асинхронна онлайн-школа з AI-підтримкою. Але без канадського диплому. Ця відмінність і є ключовою конкурентною перевагою TIS AI School.</div>
+      </div>
+    </div>
+
+    <img class="inline-photo" src="https://study.ua/wp-content/webp-express/webp-images/uploads/2026/03/say-t-8424333496.png.webp" alt="TIS навчання">
+
+    <div class="scores-row">
+      <div class="score-item">
+        <div class="score-val">2/5</div>
+        <div class="score-label">Швидкість запуску</div>
+        <div class="score-bar"><div class="score-fill" style="width:40%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Потенціал доходів</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Рівень ризику</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Міжнар. потенціал</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Наявні ресурси</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">4/5</div>
+        <div class="score-label">Синергія з бізнесом</div>
+        <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <div class="analog-block">🔗 Аналог: <strong>Joinprisma</strong> · joinprisma.com</div>
+      <div class="total-score"><span>22</span>/30 балів</div>
+      <div class="cta-strip">
+        <a href="https://studyalex1.github.io/TISAI/" class="btn-landing" target="_blank">↗ Відкрити лендинг TIS AI</a>
+        <a href="#idea2" class="btn-outline">← Ідея 2</a>
+        <a href="#idea4" class="btn-outline">Ідея 4 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     ІДЕЯ 4 — TALENTED + KEY.STUDY SUBSCRIPTION
+════════════════════════════════════════════════════════════ -->
+<section class="brochure" id="idea4">
+  <div class="hero-band">
+    <div class="hero-left">
+      <div class="idea-number">Ідея 04 · B2C + B2B · Міжнародний ринок · Підписка</div>
+      <div class="priority-badge">🔵 Довгострокова гра — старт MVP у 2027</div>
+      <h1 class="idea-title">University<br>Subscription</h1>
+      <div class="idea-subtitle">Підписна модель · Підготовка до вступу · ТОП-університети · від $9/міс</div>
+      <div class="idea-slogan">
+        «Вступ до ТОП-університетів світу —<br>персонально, доступно, від $9 на місяць.»
+      </div>
+      <div class="idea-tags">
+        <span class="idea-tag">💳 Підписка від $9/міс</span>
+        <span class="idea-tag">🎓 ТОП-університети</span>
+        <span class="idea-tag">📊 Персональний трекінг</span>
+        <span class="idea-tag">🌐 Міжнародний ринок</span>
+        <span class="idea-tag">🔝 Апсейл на Study</span>
+      </div>
+      <div class="hero-cta">
+        <a href="https://studyalex1.github.io/UniversitySubscription/" class="btn-landing-hero" target="_blank">↗ Відкрити лендинг Subscription</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://study.ua/wp-content/uploads/2026/02/9525934936.webp" alt="Talented platform">
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <div class="detail-grid">
+      <div class="detail-card">
+        <span class="detail-card-icon">💡</span>
+        <div class="detail-card-title">Суть продукту</div>
+        <div class="detail-card-text">Після тестів і оцінки Talented — платна підписка на підтримку вступу до ТОП-університетів світу: вебінари, матеріали на платформі, персональний трекінг, апсейл на продукти Study.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚙️</span>
+        <div class="detail-card-title">Реалізація</div>
+        <div class="detail-card-text">Продовжити розробку платформи Talented (і так у планах). Новий продукт — підписна модель поверх наявного Talented. Не використовувати в Україні (ризик канібалізації МШ).</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚠️</span>
+        <div class="detail-card-title">Ключовий ризик</div>
+        <div class="detail-card-text">Нова для нас модель монетизації. Цифровий маркетинг підписок може довго не окупатися. Потрібен значний IT-бюджет. Категорично не просувати в Україні — канібалізація МШ.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">📈</span>
+        <div class="detail-card-title">Прогноз</div>
+        <div class="detail-card-text">Унікальний і доступний продукт. Може бути дуже успішним у довгостроковій перспективі, але потребує 12–24 місяці для виходу на рентабельність.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🌍</span>
+        <div class="detail-card-title">Міжнародний потенціал</div>
+        <div class="detail-card-text">Повністю міжнародний продукт для будь-якого ринку. Логічна воронка: TIS AI School → Talented підписка → вступ до університету. Ідеальний ланцюжок.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🔗</span>
+        <div class="detail-card-title">Аналог</div>
+        <div class="detail-card-text">talented.education — персоналізована підготовка до вступу. Але наш продукт будується на власній платформі та існуючій базі клієнтів Key.study.</div>
+      </div>
+    </div>
+
+    <img class="inline-photo" src="https://study.ua/wp-content/uploads/2026/02/9532064656.webp" alt="Talented навчання">
+
+    <div class="scores-row">
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Швидкість запуску</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">4/5</div>
+        <div class="score-label">Потенціал доходів</div>
+        <div class="score-bar"><div class="score-fill" style="width:80%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Рівень ризику</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Міжнар. потенціал</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Наявні ресурси</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">5/5</div>
+        <div class="score-label">Синергія з бізнесом</div>
+        <div class="score-bar"><div class="score-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <div class="analog-block">🔗 Аналог: <strong>Talented Education</strong> · talented.education</div>
+      <div class="total-score"><span>23</span>/30 балів</div>
+      <div class="cta-strip">
+        <a href="https://studyalex1.github.io/UniversitySubscription/" class="btn-landing" target="_blank">↗ Відкрити лендинг Subscription</a>
+        <a href="#idea3" class="btn-outline">← Ідея 3</a>
+        <a href="#idea5" class="btn-outline">Ідея 5 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     ІДЕЯ 5 — STUDY AI TRANSFORMATION
+════════════════════════════════════════════════════════════ -->
+<section class="brochure" id="idea5">
+  <div class="hero-band">
+    <div class="hero-left">
+      <div class="idea-number">Ідея 05 · B2C + B2B · Переважно Україна · Новий напрямок</div>
+      <div class="priority-badge">🔴 Партнерська модель — не власний продукт</div>
+      <h1 class="idea-title">Study AI<br>Transformation</h1>
+      <div class="idea-subtitle">Для батьків · Для спеціалістів · Для компаній · AI-компетенції</div>
+      <div class="idea-slogan">
+        «AI трансформує всіх.<br>Ми допомагаємо опанувати зміни — і перетворити їх на перевагу.»
+      </div>
+      <div class="idea-tags">
+        <span class="idea-tag">👨‍👩‍👧 Для батьків</span>
+        <span class="idea-tag">🎓 Для спеціалістів</span>
+        <span class="idea-tag">🏢 Для компаній</span>
+        <span class="idea-tag">🤖 AI-курси</span>
+        <span class="idea-tag">📜 Сертифікати</span>
+      </div>
+      <div class="hero-cta">
+        <a href="https://studyalex1.github.io/AItransformation/" class="btn-landing-hero" target="_blank">↗ Відкрити лендинг Study AI</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://study.ua/wp-content/uploads/2026/03/9705266063.webp" alt="Study AI Transformation">
+    </div>
+  </div>
+
+  <div class="detail-section">
+    <div class="detail-grid">
+      <div class="detail-card">
+        <span class="detail-card-icon">💡</span>
+        <div class="detail-card-title">Суть продукту</div>
+        <div class="detail-card-text">Хаб AI-трансформації для трьох аудиторій: батьки (Цифровий паспорт дитини), спеціалісти (нові вакансії через AI), компанії (корпоративне навчання). Три окремі лендинги в одній структурі.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚙️</span>
+        <div class="detail-card-title">Реалізація</div>
+        <div class="detail-card-text">Технічно платформа є, але потрібна розробка самих курсів і залучення компетентних спікерів. Курси потребують постійного оновлення — ринок AI змінюється щодня.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">⚠️</span>
+        <div class="detail-card-title">Ключовий ризик</div>
+        <div class="detail-card-text">Найвищий ризик серед усіх ідей. Нова модель (інфобізнес). Бракує власних AI-компетенцій для розробки якісних курсів. Висока конкуренція. Курси старіють за 2–3 місяці.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">📈</span>
+        <div class="detail-card-title">Прогноз</div>
+        <div class="detail-card-text">Цікаво для B2B-сегменту в Україні. Без міжнародного іміджу — буде важко. Якщо реалізовувати, то виключно через партнерство з AI-спікерами і компаніями, не як власний продукт.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🌍</span>
+        <div class="detail-card-title">Міжнародний потенціал</div>
+        <div class="detail-card-text">Обмежений. Без сильного міжнародного бренду вийти на новий ринок з нуля — дуже складно. Фокус лише на Україну та діаспору.</div>
+      </div>
+      <div class="detail-card">
+        <span class="detail-card-icon">🔗</span>
+        <div class="detail-card-title">Аналог</div>
+        <div class="detail-card-text">sectionai.com — корпоративне AI-навчання (B2B). Також LABA в Україні. Ринок є, але конкуренція дуже висока. Диференціація через бренд Study.ua — ключова.</div>
+      </div>
+    </div>
+
+    <img class="inline-photo" src="https://study.ua/wp-content/webp-express/webp-images/uploads/2026/04/9222823269-2-1.png.webp" alt="Study AI">
+
+    <div class="scores-row">
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Швидкість запуску</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Потенціал доходів</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">2/5</div>
+        <div class="score-label">Рівень ризику</div>
+        <div class="score-bar"><div class="score-fill" style="width:40%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">2/5</div>
+        <div class="score-label">Міжнар. потенціал</div>
+        <div class="score-bar"><div class="score-fill" style="width:40%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">2/5</div>
+        <div class="score-label">Наявні ресурси</div>
+        <div class="score-bar"><div class="score-fill" style="width:40%"></div></div>
+      </div>
+      <div class="score-item">
+        <div class="score-val">3/5</div>
+        <div class="score-label">Синергія з бізнесом</div>
+        <div class="score-bar"><div class="score-fill" style="width:60%"></div></div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <div class="analog-block">🔗 Аналог: <strong>Section AI</strong> · sectionai.com</div>
+      <div class="total-score"><span>15</span>/30 балів</div>
+      <div class="cta-strip">
+        <a href="https://studyalex1.github.io/AItransformation/" class="btn-landing" target="_blank">↗ Відкрити лендинг Study AI</a>
+        <a href="#idea4" class="btn-outline">← Ідея 4</a>
+        <a href="#idea1" class="btn-outline">↑ Вгору</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Active dot on scroll
+  const sections = document.querySelectorAll('.brochure');
+  const dots = document.querySelectorAll('.sidenav-dot');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && entry.intersectionRatio > 0.4) {
+        const id = entry.target.id;
+        dots.forEach(d => d.classList.remove('active'));
+        const idx = ['idea1','idea2','idea3','idea4','idea5'].indexOf(id);
+        if (idx >= 0) dots[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
